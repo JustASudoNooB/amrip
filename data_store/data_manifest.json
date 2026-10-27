@@ -1,0 +1,296 @@
+{
+  "generated_utc": "2026-10-27T20:28:36+00:00",
+  "data_source": "yfinance (no API key required)",
+  "analysis_start": "2010-01-01",
+  "prices": [
+    {
+      "label": "NIFTY50_PR",
+      "ticker": "^NSEI",
+      "asset_class": "equity_index",
+      "currency": "INR",
+      "return_type": "price",
+      "source": "yfinance",
+      "note": "Nifty 50 price return (no dividends)",
+      "start": "2010-01-04",
+      "end": "2026-10-26",
+      "n_obs": 4129
+    },
+    {
+      "label": "SP500_PR",
+      "ticker": "^GSPC",
+      "asset_class": "equity_index",
+      "currency": "USD",
+      "return_type": "price",
+      "source": "yfinance",
+      "note": "S&P 500 price return (no dividends)",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    },
+    {
+      "label": "SP500_TR",
+      "ticker": "^SP500TR",
+      "asset_class": "equity_index",
+      "currency": "USD",
+      "return_type": "total",
+      "source": "yfinance",
+      "note": "S&P 500 total return index",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    },
+    {
+      "label": "NIFTY50_TR",
+      "ticker": "NIFTYBEES.NS",
+      "asset_class": "equity_index",
+      "currency": "INR",
+      "return_type": "total",
+      "source": "yfinance",
+      "note": "Nippon Nifty 50 ETF, adj close as TR proxy",
+      "start": "2010-01-04",
+      "end": "2026-10-26",
+      "n_obs": 4148
+    },
+    {
+      "label": "UST_7_10Y",
+      "ticker": "IEF",
+      "asset_class": "fixed_income",
+      "currency": "USD",
+      "return_type": "total",
+      "source": "yfinance",
+      "note": "iShares 7-10Y Treasury ETF",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    },
+    {
+      "label": "UST_20Y_PLUS",
+      "ticker": "TLT",
+      "asset_class": "fixed_income",
+      "currency": "USD",
+      "return_type": "total",
+      "source": "yfinance",
+      "note": "iShares 20+Y Treasury ETF",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    },
+    {
+      "label": "US_AGG_BOND",
+      "ticker": "AGG",
+      "asset_class": "fixed_income",
+      "currency": "USD",
+      "return_type": "total",
+      "source": "yfinance",
+      "note": "iShares Core US Aggregate Bond ETF",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    },
+    {
+      "label": "GOLD",
+      "ticker": "GLD",
+      "asset_class": "alternative",
+      "currency": "USD",
+      "return_type": "total",
+      "source": "yfinance",
+      "note": "SPDR Gold Shares ETF (since 2004)",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    },
+    {
+      "label": "SILVER",
+      "ticker": "SLV",
+      "asset_class": "alternative",
+      "currency": "USD",
+      "return_type": "total",
+      "source": "yfinance",
+      "note": "iShares Silver Trust ETF (since 2006)",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    },
+    {
+      "label": "BITCOIN",
+      "ticker": "BTC-USD",
+      "asset_class": "alternative",
+      "currency": "USD",
+      "return_type": "total",
+      "source": "yfinance",
+      "note": "BTC/USD, history begins 2014-09 ONLY",
+      "start": "2014-09-17",
+      "end": "2026-10-27",
+      "n_obs": 4424
+    },
+    {
+      "label": "USDINR",
+      "ticker": "INR=X",
+      "asset_class": "fx",
+      "currency": "INR",
+      "return_type": "rate",
+      "source": "yfinance",
+      "note": "USD/INR spot, for base-currency translation",
+      "start": "2010-01-01",
+      "end": "2026-10-27",
+      "n_obs": 4378
+    }
+  ],
+  "factors": [
+    {
+      "label": "VIX",
+      "ticker": "^VIX",
+      "role": "risk",
+      "source": "yfinance",
+      "point_in_time": true,
+      "vintage_status": "market price (no revisions)",
+      "note": "CBOE volatility index; risk-on/off",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4232
+    },
+    {
+      "label": "US_10Y",
+      "ticker": "^TNX",
+      "role": "rates",
+      "source": "yfinance",
+      "point_in_time": true,
+      "vintage_status": "market price (no revisions)",
+      "note": "10Y Treasury yield (CBOE index)",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4228
+    },
+    {
+      "label": "US_3M",
+      "ticker": "^IRX",
+      "role": "short_rate",
+      "source": "yfinance",
+      "point_in_time": true,
+      "vintage_status": "market price (no revisions)",
+      "note": "13-week T-bill yield; also USD risk-free proxy",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4228
+    },
+    {
+      "label": "US_5Y",
+      "ticker": "^FVX",
+      "role": "rates",
+      "source": "yfinance",
+      "point_in_time": true,
+      "vintage_status": "market price (no revisions)",
+      "note": "5Y Treasury yield (CBOE index)",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4228
+    },
+    {
+      "label": "US_30Y",
+      "ticker": "^TYX",
+      "role": "rates",
+      "source": "yfinance",
+      "point_in_time": true,
+      "vintage_status": "market price (no revisions)",
+      "note": "30Y Treasury yield (CBOE index)",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4228
+    },
+    {
+      "label": "USD_IDX",
+      "ticker": "DX-Y.NYB",
+      "role": "usd_strength",
+      "source": "yfinance",
+      "point_in_time": true,
+      "vintage_status": "market price (no revisions)",
+      "note": "ICE US Dollar Index (DXY)",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4231
+    },
+    {
+      "label": "WTI_CRUDE",
+      "ticker": "CL=F",
+      "role": "commodity",
+      "source": "yfinance",
+      "point_in_time": true,
+      "vintage_status": "market price (no revisions)",
+      "note": "WTI crude futures, front month",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    },
+    {
+      "label": "COPPER",
+      "ticker": "HG=F",
+      "role": "growth",
+      "source": "yfinance",
+      "point_in_time": true,
+      "vintage_status": "market price (no revisions)",
+      "note": "Copper futures; growth proxy (Dr Copper)",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    },
+    {
+      "label": "GOLD_F",
+      "ticker": "GC=F",
+      "role": "safe_haven",
+      "source": "yfinance",
+      "point_in_time": true,
+      "vintage_status": "market price (no revisions)",
+      "note": "Gold futures, front month",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    },
+    {
+      "label": "HY_CREDIT",
+      "ticker": "HYG",
+      "role": "credit",
+      "source": "yfinance",
+      "point_in_time": true,
+      "vintage_status": "market price (no revisions)",
+      "note": "High-yield corp bond ETF",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    },
+    {
+      "label": "IG_CREDIT",
+      "ticker": "LQD",
+      "role": "credit",
+      "source": "yfinance",
+      "point_in_time": true,
+      "vintage_status": "market price (no revisions)",
+      "note": "IG corp bond ETF; HY-vs-IG spread => credit stress",
+      "start": "2010-01-04",
+      "end": "2026-10-27",
+      "n_obs": 4230
+    }
+  ],
+  "derived_factors": {
+    "TERM_SPREAD": "US_10Y minus US_3M; classic recession/curve-inversion signal.",
+    "CREDIT_STRESS": "HY vs IG relative performance; widening => crisis/risk-off."
+  },
+  "known_gaps": {
+    "prices": {
+      "INDIA_GSEC": "No clean Indian government-bond series on yfinance. Indian fixed income is a gap in yfinance-only mode; US FI covered by IEF/TLT/AGG. CMT-bond construction code retained but off."
+    },
+    "macro": {
+      "CPI / INFLATION": "Not on yfinance. Proxied indirectly by crude/copper and the yield curve. No true inflation statistic available.",
+      "GDP / GROWTH": "Not on yfinance. Proxied by copper (Dr Copper) and credit.",
+      "PMI": "Not on yfinance.",
+      "POLICY_RATE": "Fed funds / RBI repo not on yfinance; US_3M T-bill yield (^IRX) is the market short-rate proxy.",
+      "INDIA_MACRO": "India CPI/repo/PMI/GDP unavailable via yfinance."
+    }
+  },
+  "integrity_notes": [
+    "All series are market prices => POINT-IN-TIME by construction. No revisions, so the vintage/lookahead problem does not arise.",
+    "Regime engine is MARKET-BASED (VIX, term spread, USD, crude, copper, credit) not macroeconomic; CPI/GDP/PMI are unavailable on yfinance and listed as known gaps.",
+    "Equity index PR series understate total return; TR proxies (SP500_TR, NIFTY50_TR) preferred downstream.",
+    "BTC history begins 2014-09; crypto-inclusive portfolios have a shorter effective common window. No backfill applied.",
+    "Indian government-bond data is a gap on yfinance; US FI via ETFs."
+  ]
+}

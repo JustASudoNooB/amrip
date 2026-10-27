@@ -1,0 +1,97 @@
+# Index definitions. Each block under `indices` is the machine-readable
+# version of a section in docs/INDEX_RULEBOOK.md. Change a parameter here and the
+# rulebook section must be amended too (see "Methodology changes" in the rulebook).
+
+data:
+  start: "2012-01-01"
+  # Total-return proxies: dividend/split-adjusted ETF closes from Yahoo Finance.
+  universe:
+    NIFTY: {ticker: NIFTYBEES.NS,  asset_class: equity,    description: "Nifty 50 ETF"}
+    # The underlying index, not the INR-listed ETF: MON100 traded at a premium to NAV
+    # when India's overseas-investment limit stopped new units (2022-24).
+    NDX:   {ticker: "^XNDX", fallback: "^NDX", currency: USD, fx: USDINR, lag_days: 1,
+            asset_class: equity, description: "Nasdaq-100 Total Return in INR (prior US close x USD/INR)"}
+    GOLD:  {ticker: GOLDBEES.NS,   asset_class: commodity, description: "Gold ETF"}
+    GSEC:  {ticker: SETF10GILT.NS, asset_class: rates,     description: "10Y G-Sec ETF",
+            eligible_from: "2021-01-01",
+            eligibility_note: "2016-2020 prints too erratic for a 10Y gilt (illiquid early trading)"}
+  # Series used to construct constituents or to check them; not index constituents.
+  reference:
+    USDINR:  {ticker: "INR=X",    description: "USD/INR spot"}
+    NDX_ETF: {ticker: MON100.NS,  description: "Motilal Oswal Nasdaq-100 ETF (premium check)"}
+  # Reference trading calendar: an index is calculated only on days this asset trades.
+  calendar_asset: NIFTY
+
+# Flat proxy for the INR overnight rate (ACT/365). Replace with a MIBOR series
+# by pointing cash_rate_csv at a two-column file: date,rate (decimal p.a.).
+cash:
+  rate_annual: 0.065                                # used only where the CSV has no value
+  rate_csv: data_store/index/rbi_repo_rate.csv      # RBI policy repo rate, MPC decision dates
+  borrow_spread_bps: 150                            # paid over the cash rate on negative cash (leverage)
+
+indices:
+  MAVT:
+    name: "Multi-Asset Vol-Target Index"
+    strategy: risk_parity_vol_target
+    assets: [NIFTY, NDX, GOLD, GSEC]
+    params:
+      vol_lookback: 63        # trading days used for volatility and covariance
+      short_vol_lookback: 21  # scaling uses the larger of the 63d and 21d vol estimates
+      target_vol: 0.08        # annualised
+      max_leverage: 1.5       # cap on sum of asset weights
+      max_weight: 0.60        # cap on any single asset before vol scaling
+    rebalance: monthly        # first index business day of each month
+    vol_control: {band: 0.10} # daily: re-scale exposure at T+1 if target exposure moves >10%
+    execution_lag: 1          # weights computed on signal day, traded at close T+1
+    cost_bps: {NIFTY: 3, NDX: 20, GOLD: 10, GSEC: 25}   # per unit of one-way turnover
+    fee_bps_pa: 50            # index fee, accrued daily ACT/365
+    base_level: 100.0
+    benchmark: NIFTY
+
+  XMOM:
+    name: "Cross-Asset Momentum Index"
+    strategy: momentum
+    assets: [NIFTY, NDX, GOLD, GSEC]
+    params:
+      lookback: 252           # 12-month momentum window
+      skip: 21                # skip the most recent month (short-term reversal)
+      top_n: 2                # hold the two strongest assets, equal weight
+      absolute_filter: true   # an asset with negative momentum is replaced by cash
+    rebalance: monthly
+    execution_lag: 1
+    cost_bps: {NIFTY: 3, NDX: 20, GOLD: 10, GSEC: 25}
+    fee_bps_pa: 50
+    base_level: 100.0
+    benchmark: NIFTY
+
+oversight:
+  stale_days: 3               # close unchanged for more than this many consecutive days -> WARN
+  jump_sigma: 6.0             # |daily return| above this many rolling sigmas -> WARN
+  jump_abs: 0.15              # or above this absolute daily move -> WARN
+  max_ffill_days: 3           # longer gaps -> CRITICAL
+  repair_max_days: 5          # spike-and-revert window for vendor scale errors
+  repair_tol: 0.05            # revert = back within 5% of the pre-spike close
+  weight_tolerance: 1.0e-8
+
+stress:
+  historical:
+    covid_crash:      {start: "2020-02-19", end: "2020-03-23"}
+    taper_tantrum:    {start: "2013-05-22", end: "2013-08-28"}
+    rate_hikes_2022:  {start: "2022-01-03", end: "2022-06-30"}
+  hypothetical:
+    equity_down_20:   {NIFTY: -0.20, NDX: -0.20, GOLD: 0.0, GSEC: 0.0}
+    rates_up_100bp:   {NIFTY: -0.03, NDX: -0.02, GOLD: 0.0, GSEC: -0.065}   # ~6.5y duration
+    risk_off:         {NIFTY: -0.15, NDX: -0.18, GOLD: 0.08, GSEC: 0.02}
+    inr_rally_5pct:   {NIFTY: 0.0, NDX: -0.05, GOLD: -0.05, GSEC: 0.0}       # foreign assets lose in INR terms
+
+# Options written on the indices (indexing/options.py). Underlyings are index
+# codes or universe keys. Pricing vol = trailing realised vol (no listed options on MAVT).
+options:
+  underlyings: [MAVT, NIFTY]
+  vol_window: 63
+  tenor_years: 1.0
+  digital_strike: 1.05        # upside digital struck at 105% of spot
+  skew: -0.15                 # d(vol)/d(ln K): about -1.5 vol points per 10% of strike
+  range_accrual: {tenor_years: 1.0, lower: 0.95, upper: 1.10, coupon: 0.08}
+  greeks: {days: 90, moneyness: [0.95, 1.0, 1.05]}
+  hedge_study: {tenor_days: 21}
