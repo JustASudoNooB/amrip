@@ -80,3 +80,7 @@ tests/           pytest suite
 
 - Daily risk engine: VaR/ES and dynamic correlations on the index portfolios.
 - Market-based regime detection (VIX, term spread, USD, credit stress).
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). Data and fonts made by others keep their own terms.
