@@ -12,7 +12,7 @@ data:
     NDX:   {ticker: "^XNDX", fallback: "^NDX", currency: USD, fx: USDINR, lag_days: 1,
             asset_class: equity, description: "Nasdaq-100 Total Return in INR (prior US close x USD/INR)"}
     GOLD:  {ticker: GOLDBEES.NS,   asset_class: commodity, description: "Gold ETF"}
-    GSEC:  {ticker: SETF10GILT.NS, asset_class: rates,     description: "10Y G-Sec ETF",
+    GSEC:  {ticker: SBI10YGILT.NS, asset_class: rates,     description: "10Y G-Sec ETF (SETF10GILT until 29 Oct 2026)",
             eligible_from: "2021-01-01",
             eligibility_note: "2016-2020 prints too erratic for a 10Y gilt (illiquid early trading)"}
   # Series used to construct constituents or to check them; not index constituents.

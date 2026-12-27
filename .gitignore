@@ -11,3 +11,4 @@ outputs/*
 !outputs/.gitkeep
 outputs/index_synthetic/
 run_log.txt
+data_store/index/nse_close_used.csv

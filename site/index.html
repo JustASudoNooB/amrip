@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AMRIP Mixing Desk</title>
+<meta name="claude:search" content="AMRIP drawn as a mixing desk. Nifty 50, Nasdaq-100, gold and government bonds are four channels, the faders are index weights and the limiter is the volatility target. The page runs the project's index rulebook live on real prices from 2012 to 2026.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="desk">
+  <div class="plate">
+    <h1>AMRIP</h1>
+    <p class="what">Multi-asset index platform</p>
+    <p class="lead">Four markets go in and one index comes out. Each fader is a weight, and the index's own rules move it through 14 years of real prices. Press play, then mute something.</p>
+  </div>
+  <div class="glass">
+    <canvas id="tape" role="slider" tabindex="0" aria-label="Playhead. The orange line is the index, the grey line is the Nifty 50, the bars are daily moves" aria-valuemin="0" aria-valuemax="100"></canvas>
+    <p class="cap" id="cap"></p>
+  </div>
+  <div class="deck">
+    <svg class="reel" id="reelL" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+    <div class="keys">
+      <button id="go" class="play">Play</button>
+      <button id="snd" aria-pressed="false">Sound</button>
+      <div class="set" id="speed" role="group" aria-label="Speed"><button aria-pressed="true">Slow</button><button aria-pressed="false">Fast</button></div>
+      <div class="clock"><b class="seg" id="date"></b></div>
+      <div class="jump" id="jump"></div>
+    </div>
+    <svg class="reel" id="reelR" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+  </div>
+  <div class="prog" role="group" aria-label="Who moves the faders">
+    <button data-r="mavt" aria-pressed="true"><b>MAVT</b><span>Steady volume. Quieter markets get more weight</span></button>
+    <button data-r="xmom" aria-pressed="false"><b>XMOM</b><span>The two strongest markets, half each</span></button>
+    <button data-r="hand" aria-pressed="false"><b>By hand</b><span>You move the faders</span></button>
+  </div>
+  <div class="strips" id="strips"></div>
+  <div class="master">
+    <div class="vu"><svg viewBox="0 0 240 150" id="vu" role="img" aria-label="Needle meter for total exposure"></svg></div>
+    <div class="knobs">
+      <div class="kn"><div class="knob" id="kT" role="slider" tabindex="0" aria-label="Limiter target volatility" aria-valuemin="4" aria-valuemax="14"></div><p>Target volatility</p><b class="seg" id="vT"></b></div>
+      <div class="kn"><div class="knob" id="kC" role="slider" tabindex="0" aria-label="Most the desk may hold, percent of the money" aria-valuemin="100" aria-valuemax="200"></div><p>Ceiling</p><b class="seg" id="vC"></b></div>
+      <div class="kn"><button class="sw" id="lim" role="switch" aria-checked="true" aria-label="Limiter"><i></i></button><p>Limiter</p></div>
+    </div>
+    <div class="glass io"><canvas id="io" role="img" aria-label="Volatility of the last 21 days before and after the limiter"></canvas></div>
+    <dl class="lcd" id="res"></dl>
+  </div>
+</header>
+
+<main>
+<section class="rack dark">
+  <div class="in two">
+    <div>
+      <h2>Mute the Nasdaq and it is a different record</h2>
+      <p id="muteText"></p>
+      <p>The four markets were picked in 2026, when everyone already knew how well the Nasdaq-100 had done. Read the history with that in mind.</p>
+    </div>
+    <div>
+      <div class="led-h" id="mutes"></div>
+      <p class="fine">One lamp is one percent a year, after costs, fee and borrowing. Choose a row to load it on the desk.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rack">
+  <div class="in">
+    <div class="head"><h2>What the limiter is for</h2>
+      <div class="set" id="ev" role="group" aria-label="Period"></div></div>
+    <div class="glass tall"><canvas id="lm" role="img" aria-label="Daily moves before and after the limiter, with exposure"></canvas></div>
+    <p class="key"><i class="k raw"></i>the mix without the limiter <i class="k out"></i>the index <i class="k ex"></i>share of the money at work</p>
+    <div class="three" id="lmText"></div>
+  </div>
+</section>
+
+<section class="rack dark">
+  <div class="in two">
+    <div>
+      <h2>One bad price ruins the take</h2>
+      <p>On 19 December 2019 the data feed printed the Nifty fund at ₹13.02. It had closed at ₹129.25 the day before. Gold came through at ₹0.34 instead of about ₹33.60. The feed had missed a unit split in each fund, and two days later both were normal again.</p>
+      <p id="gateText"></p>
+      <button class="sw big" id="gate" role="switch" aria-checked="true" aria-label="Price checks"><i></i><span id="gateLab">Price checks on</span></button>
+    </div>
+    <div>
+      <div class="glass mid"><canvas id="gt" role="img" aria-label="Index level with and without the price checks"></canvas></div>
+      <div class="lamps" id="lamps"></div>
+    </div>
+  </div>
+</section>
+
+<section class="rack">
+  <div class="in">
+    <h2>How much of it is signal, and how much is hiss?</h2>
+    <p class="wide">The needle is the Sharpe ratio: return above cash, divided by volatility. The grey arc is the range the true value could sit in, 19 times out of 20, given how short the recording is.</p>
+    <div class="vus" id="vus"></div>
+    <p class="wide" id="hiss"></p>
+  </div>
+</section>
+
+<section class="rack dark">
+  <div class="in">
+    <h2>From raw price to index level</h2>
+    <div class="path" id="path"></div>
+  </div>
+</section>
+
+<section class="rack last">
+  <div class="in two">
+    <div>
+      <h2>Before you quote a number</h2>
+      <ul class="notes">
+        <li>This is a calculated history. Neither index has traded a rupee.</li>
+        <li>The Nasdaq-100 here is the price index in rupees, so its dividends are missing.</li>
+        <li>Nifty, gold and bonds are the closing prices of listed funds. The bond fund joins in 2021, because its early prices were too erratic to use.</li>
+        <li>Trading costs 3 to 25 basis points per market, a fee of 0.5% a year, and borrowing at the repo rate plus 1.5% are all taken out.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Run it</h2>
+      <p class="run"><code>python run_index.py download</code> fetches prices.</p>
+      <p class="run"><code>python run_index.py build</code> calculates both indices, runs the checks and the second calculation, and writes the factsheets.</p>
+      <p class="run"><code>python site/make_data.py</code> refreshes this page.</p>
+      <p><a href="https://github.com/JustASudoNooB/amrip">Code, rulebook and tests on GitHub</a><br>Akhand Raj</p>
+    </div>
+  </div>
+</section>
+</main>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

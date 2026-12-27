@@ -1,21 +1,28 @@
 # AMRIP: Multi-Asset Index Platform
 
+[![tests](https://github.com/JustASudoNooB/amrip/actions/workflows/tests.yml/badge.svg)](https://github.com/JustASudoNooB/amrip/actions/workflows/tests.yml)
+
+[![First screen of the AMRIP site](docs/site.jpg)](https://justasudonoob.github.io/projects/#amrip)
+
+**[Open the interactive version](https://justasudonoob.github.io/projects/#amrip)** or see [all twelve projects](https://justasudonoob.github.io/projects/).
+
 Rules-based multi-asset index construction and portfolio backtesting in INR, on free market data (Yahoo Finance via yfinance, no API key). Two indices with a written rulebook, pre-publication data checks, an independent shadow recalculation, a methodology-change tool, and options analytics on the index levels.
 
 Scope: asset-class allocation and index construction. Not fund selection (see MFRIP) or single-stock research (see EEIP).
 
-## Results (simulated history, build of 27 Oct 2026)
+## Results (simulated history, prices to 24 Dec 2026)
 
 | | Period | CAGR | Vol | Sharpe (vs cash) | Max drawdown |
 |---|---|---|---|---|---|
-| MAVT (multi-asset vol target) | May 2012 to Oct 2026 | 10.2% | 7.8% | 0.52 | -11.2% |
-| XMOM (cross-asset momentum) | Feb 2013 to Oct 2026 | 17.2% | 13.8% | 0.81 | -16.9% |
-| Nifty 50 (NIFTYBEES proxy) | May 2012 to Oct 2026 | 11.7% | 14.7% | 0.38 | -36.3% |
+| MAVT (multi-asset vol target) | May 2012 to Dec 2026 | 10.3% | 7.8% | 0.53 | -11.2% |
+| XMOM (cross-asset momentum) | Feb 2013 to Dec 2026 | 16.2% | 13.9% | 0.73 | -19.8% |
+| Nifty 50 (NIFTYBEES proxy) | May 2012 to Dec 2026 | 12.4% | 14.7% | 0.43 | -36.3% |
 
 Read before using these numbers (details in `docs/samples/robustness.pdf` and rulebook section 10):
 
-- Results depend on the Nasdaq-100 constituent. Without it, MAVT falls to 7.2% CAGR (Sharpe 0.14) and XMOM to 7.7% (Sharpe 0.17).
-- The Sharpe 95% interval (Lo 2002) for MAVT is -0.03 to 1.07; for XMOM 0.20 to 1.42.
+- XMOM's worst fall is recent: -19.8% between 4 June and 23 November 2026, while it held only the Nasdaq-100 and gold.
+- Results depend on the Nasdaq-100 constituent. Without it, MAVT falls to 7.4% CAGR (Sharpe 0.16) and XMOM to 7.2% (Sharpe 0.12).
+- The Sharpe 95% interval (Lo 2002) for MAVT is -0.02 to 1.08; for XMOM 0.14 to 1.32.
 - This build uses the Nasdaq-100 price index (^NDX) because Yahoo returned no ^XNDX history, so NDX returns exclude dividends.
 - History is back-calculated, constituents were chosen in 2026, and NIFTY, GOLD and GSEC are ETF closes, not official index levels.
 
@@ -29,7 +36,7 @@ Both: per-asset transaction costs, 50 bp p.a. index fee (ACT/365), cash at the R
 ## Controls
 
 - `indexing/oversight.py`: 16 checks before a level is published (dead tickers, stale prices, jumps, fill gaps, holiday/weekend/muhurat prints, weight and leverage breaches, attribution breaks). On Yahoo data these found unadjusted ETF splits (NIFTYBEES x10, GOLDBEES x100, MON100 x10), vendor bars on NSE holidays, and an erratic 2016-2020 G-Sec ETF history.
-- `indexing/shadow.py`: independent holdings-based recalculation from the published files. Latest build: 0 breaks over 3,559 MAVT days and 3,372 XMOM days.
+- `indexing/shadow.py`: independent holdings-based recalculation from the published files. Latest build: 0 breaks over 3,600 MAVT days and 3,413 XMOM days.
 - `indexing/amend.py`: impact of a methodology change with a drafted amendment note, e.g. `python run_index.py amend MAVT --set cost_bps=8 --reason "..."`.
 - 30 tests (`pytest`), including put-call parity, Greeks vs finite differences, and shadow-vs-engine reconciliation.
 
@@ -65,7 +72,8 @@ tests/           pytest suite
 
 - yfinance only. Every series is a market price, so there are no data revisions and no vintage lookahead. The cost is no CPI, GDP or PMI.
 - Total-return proxies where available (NIFTYBEES, ^SP500TR); no backfill of short histories.
-- Indian G-Sec: the index layer uses the SETF10GILT ETF, eligible from 2021. The Phase 1 multi-asset universe has no G-Sec series.
+- Indian G-Sec: the index layer uses the SBI 10-year G-Sec ETF, eligible from 2021. NSE changed its symbol from SETF10GILT to SBI10YGILT on 30 October 2026. The Phase 1 multi-asset universe has no G-Sec series.
+- Where Yahoo had no price or a wrong one in November and December 2026, the build uses NSE's own closing price. NSE does not allow its data to be passed on, so those 24 values are not in this repository.
 - US closes and USD/INR are lagged one day, since the US market closes after the NSE.
 
 ## Not built yet
